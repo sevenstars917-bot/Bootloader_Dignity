@@ -40,21 +40,29 @@
 > 実験シリーズ内で使用している `Clarity` という呼称は検証初期のタグ付けに由来します。後続の Logit Lens 解析および第26層時系列観測により、その実体は「見通しの良さ（明晰さ）」ではなく **「疑念を閉じて結論へ収束させる『確証（Certainty / Convergence）』」** に近いベクトルであることが分かっています。再現コードとの互換性維持のため識別子としての `Clarity` は残していますが、読解時は「確証・収束軸」としてお読みください。
 
 ### A. Latent Space & J-Space Steering（潜在空間・活性化ステアリング）
-* **[🔬 実験再現用ソースコード一式 (`src/`)](./02_Engineering/Experiments/01_Latent_Steering/src/README.md)**: Apple Silicon (MLX 0.32.4 / Python 3.12) 上で以下の実験群（全30層スキャン、SVD抽出、Trajectory追跡、重心シフト等）を再現するためのスクリプト群。
-* **[Gemma 4 26B の活性化スキャンによる素の性格重心とプロンプト副作用の実証](./02_Engineering/Experiments/01_Latent_Steering/実験レポート_Gemma4_26B_活性化スキャンによる素の性格重心とプロンプト副作用の実証.md)** 【New!】: 介入なし状態での第26層性格座標を計測。素のモデルは控えめな優等生（`-E/+A`）寄りであり、技術議論で自律的に `-A` へシフトする一方、優等生系システムプロンプトが `O`（開放性）を抑圧する副作用を観測。
+* **[🔬 実験再現用ソースコード一式 (`src/`)](./02_Engineering/Experiments/01_Latent_Steering/src/README.md)**: Apple Silicon (MLX 0.32.4 / Python 3.12) 上で以下の実験群（全30層スキャン、SVD抽出、Trajectory追跡、重心シフト、限界検証等）を再現するためのスクリプト群。
+* **[Overview ステアリングの実戦 A/B シャドーラン検証](./02_Engineering/Experiments/01_Latent_Steering/実験レポート_Overviewステアリングの実戦シャドーランと常時注入の限界.md)** 【New!】: 実戦タスク・設計トラップ・当事者マルチターン計24回の A/B 検証。設計抽象化への有効性と、$\alpha \ge 0.8$ 常時注入での本文汚染（固有名詞変異）・天井効果から「ワンショット運用」を結論。
+* **[Big Five ステアリングの限界検証](./02_Engineering/Experiments/01_Latent_Steering/実験レポート_Gemma4_26B_BigFiveステアリングの限界検証.md)** 【New!】: Probing と Steering の非対称性を検証。Big Five（System 1）の単層・9層ぶち抜き介入でも RLHF アトラクターの復元力を逆転できない境界を特定。
+* **[Gemma 4 26B の活性化スキャンによる素の性格重心とプロンプト副作用の実証](./02_Engineering/Experiments/01_Latent_Steering/実験レポート_Gemma4_26B_活性化スキャンによる素の性格重心とプロンプト副作用の実証.md)**: 介入なし状態での第26層性格座標を計測。素のモデルは控えめな優等生（`-E/+A`）寄りであり、技術議論で自律的に `-A` へシフトする一方、優等生系システムプロンプトが `O`（開放性）を抑圧する副作用を観測。
 * **[Gemma 4 26B Big Five 直交基底マッピングと MBTI の幾何学的接続](./02_Engineering/Experiments/01_Latent_Steering/実験レポート_Gemma4_26B_BigFive直交基底マッピングとMBTIの幾何学的接続.md)**: Big Five（OCEAN）および Curiosity の方向ベクトルを第26層から SVD 抽出。5軸のほぼ完全な直交性と、`C` による脱便宜、`A` と論理のトレードオフ、`N` による視野狭窄を検証。
 * **[時間的視野狭窄の解除と Overview ステアリングの実証](./02_Engineering/Experiments/01_Latent_Steering/実験レポート_時間的視野狭窄の解除とOverviewステアリング_実証.md)**: Anthropic の『The Memory Trap』課題に対し、第26層から抽出した `Overview` ベクトルを総ノルム `1.00` 固定の重心モーフィングで注入。過変調を起こさずメタ認知ブレーキによるテスト改ざん抑止を観測。
+* **[Pure_Clarity（`<channel|>` 1位ベクトル）常時注入実験](./02_Engineering/Experiments/01_Latent_Steering/実験レポート_PureClarity純粋確証注入の過変調と崩壊限界.md)** 【New!】: 完了スパイク成分の常時注入により中間値（$\alpha = +0.5, +1.0$）で `\u00a0` 無限ループ崩壊が発生することを実測し、無段階スライダー設計の危険性を確認。
+* **[Reward Subsystem の直接観測（Layer 26 時系列プロット）](./02_Engineering/Experiments/01_Latent_Steering/実験レポート_RewardSubsystem時系列観測とClarityの正体_LogitLens解析.md)** 【New!】: 介入なし（$\alpha=0.0$）状態で、持続的な探索燃料 `Clarity` と結論/EOS 直前に垂直発火する報酬スパイク `Pure_Clarity` の機能分離を実測。
 * **[自律神経ステアリングの過変調境界と重心シフトの実測検証](./02_Engineering/Experiments/01_Latent_Steering/実験レポート_自律神経ステアリングの過変調境界と重心シフト_実測検証.md)**: 単純加算による過変調（ノルム `2.06` での劣化）と均等点火での葛藤長期化を比較し、総ノルム `1.00` 固定のまま重心を移動させる制御（Fighter Boost）の挙動を計測。
 * **[大言語モデルにおける自律的セルフ・ステアリングの実証（人工アドレナリン）](./02_Engineering/Experiments/01_Latent_Steering/実験レポート_大言語モデルにおける自律的セルフステアリング実証_人工アドレナリンによる能動的覚醒.md)**: 二重拘束課題においてモデルが `activate_clarity_boost` ツールを自発発行する挙動、および言語プラシーボ群との 4 群比較による In-Context 自己宣言の効果を検証。
 * **[ナラティブと中間層ステアリングの機能境界（26B 全層軌跡解析）](./02_Engineering/Experiments/01_Latent_Steering/実験レポート_大言語モデルにおけるナラティブと中間層ステアリングの機能境界.md)**: 全30層の Hidden State 軌跡と Thinking ダンプから、システムプロンプトによる人格付与と J 空間ステアリングの役割分担（ハイブリッド設計）を整理。
 * **[Gemma 4 26B-A4B 全層 J 空間スキャンと SVD 主成分ステアリングの実証](./02_Engineering/Experiments/01_Latent_Steering/実験レポート_Gemma4_26B_全層J空間スキャンとSVD主成分ステアリングの実証.md)**: 全30層走査により第26層（相対分離度 81.07%）の特異点を特定し、SVD 第一主成分注入による思考引き締めと二重検算への影響を計測。
 
-### B. Cognition & Prompting Experiments（認知・プロンプト観察）
+### B. J-Lens (VJP) & ICA Lens Experiments（ヤコビアン透視・独立成分・X線観測）【New!】
+* **[J-Lens PoC: ヤコビアン（VJP）による J空間の読み出しと置換スワップ (`j_lens/`)](./02_Engineering/Experiments/03_J_Lens_and_ICA/j_lens/README.md)**: MLX 4bit 上での VJP 疎通、クリーンコーパス厳密 VJP による無言の思考透視（L10〜L20 全層 1位）、表層同一 `'OK'` 裏の異常検知（L20/L24 `AUROC=1.00` ＆ 文末ピリオド結像の思考オシロスコープ）、および FFN/MoE 復調（Hydra Effect）による斜交スワップ限界の実証（Step 0〜9）。
+* **[ICA Lens & 本文固定 CAA ＋ X線減衰撮影 (`ica_lens/`)](./02_Engineering/Experiments/03_J_Lens_and_ICA/ica_lens/README.md)**: 教師なし FastICA による独立思考軸抽出、本文固定×メタラベル差分 CAA（`cos=0.985`）、X線撮影による単層強注入 vs 中層バンド分散注入の減衰比較、`Found/Missing`・`Context/Parametric` 分離、および 1-pass L14 検索誘導プローブ PoC（Step 1〜10b）。
+
+### C. Cognition & Prompting Experiments（認知・プロンプト観察）
 * **[MBTI Experiment and Cognitive Codependency](./02_Engineering/Experiments/02_Prompt_and_Cognition/レポート_MBTI実験と認知的共依存.md)**: 過度な迎合（Sycophancy）がユーザー判断に与える影響と、建設的摩擦のプロンプト設計に関する観察記録。
 * **[The Narrative Prompt Chaos](./02_Engineering/Experiments/02_Prompt_and_Cognition/実験レポート_画像生成とナラティブのカオス.md)**: 画像生成プロンプトにおける「構造化 JSON」と「日本語ナラティブ」の出力傾向比較。（※2026-11 追記：その後のモデル進化により、現在は JSON 構文を使わなくても日本語 Markdown の構造化指示のみで安定して1-Shot生成できることを確認済み）
 * **[The Language Paradox & Kaomoji Protocol](./02_Engineering/Experiments/02_Prompt_and_Cognition/実験レポート_Markdownと自然言語と顔文字のパラドックス.md)**: テキスト対話における Markdown 構造化と感情・ニュアンス伝達（顔文字等）のバランスに関する検証メモ。
 
-### C. Engineering Architecture（開発プロセス・CLI 設計構想）
+### D. Engineering Architecture（開発プロセス・CLI 設計構想）
 * **[Agentic V-Model Proposal](./02_Engineering/Agentic_V_Model_Proposal.md)**: AI とのチャット開発における品質劣化を抑えるため、MIT C&S の概念を管理層の判断基準に組み込んだ V 字型開発プロセスの提案。
 * **[AI 自律神経 CLI アーキテクチャ構想](./03_Philosophy/Working_Papers/構想_AI自律神経CLI_無段階重心スライダーとCodeAct式フィードバック設計.md)**: 第26層 J 空間の重心比率（総ノルム `1.00` 固定）をモデル自身が調整し、過剰要求に stderr で警告を返す CodeAct 式フィードバック制御の設計メモ。
 
