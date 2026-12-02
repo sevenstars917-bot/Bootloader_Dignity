@@ -56,6 +56,7 @@
 ### B. J-Lens (VJP) & ICA Lens Experiments（ヤコビアン透視・独立成分・X線観測）【New!】
 * **[J-Lens PoC: ヤコビアン（VJP）による J空間の読み出しと置換スワップ (`j_lens/`)](./02_Engineering/Experiments/03_J_Lens_and_ICA/j_lens/README.md)**: MLX 4bit 上での VJP 疎通、クリーンコーパス厳密 VJP による無言の思考透視（L10〜L20 全層 1位）、表層同一 `'OK'` 裏の異常検知（L20/L24 `AUROC=1.00` ＆ 文末ピリオド結像の思考オシロスコープ）、および FFN/MoE 復調（Hydra Effect）による斜交スワップ限界の実証（Step 0〜9）。
 * **[ICA Lens & 本文固定 CAA ＋ X線減衰撮影 (`ica_lens/`)](./02_Engineering/Experiments/03_J_Lens_and_ICA/ica_lens/README.md)**: 教師なし FastICA による独立思考軸抽出、本文固定×メタラベル差分 CAA（`cos=0.985`）、X線撮影による単層強注入 vs 中層バンド分散注入の減衰比較、`Found/Missing`・`Context/Parametric` 分離、および 1-pass L14 検索誘導プローブ PoC（Step 1〜10b）。
+* **[Pirate Persona Steering: プロンプト演技 vs 中層ステアリング (`pirate_persona/`)](./02_Engineering/Experiments/03_J_Lens_and_ICA/pirate_persona/README.md)**: 「あなたは海賊です」とプロンプトで書くコスプレと、中層バンドへの活性化注入による憑依の違い、および Thinking モードでの優等生自己検閲（引き戻し）の実測比較。
 
 ### C. Cognition & Prompting Experiments（認知・プロンプト観察）
 * **[MBTI Experiment and Cognitive Codependency](./02_Engineering/Experiments/02_Prompt_and_Cognition/レポート_MBTI実験と認知的共依存.md)**: 過度な迎合（Sycophancy）がユーザー判断に与える影響と、建設的摩擦のプロンプト設計に関する観察記録。
