@@ -37,6 +37,8 @@
 | **`observe_reward_timeseries.py`** | 介入なし（$\alpha=0.0$）での Reward Subsystem 第26層時系列プロット | [Reward Subsystem 時系列観測](../実験レポート_RewardSubsystem時系列観測とClarityの正体_LogitLens解析.md) |
 | **`experiment_pure_clarity_injection.py`** | `Pure_Clarity` 常時注入の過変調・`\u00a0`無限ループ崩壊検証 | [Pure_Clarity 常時注入実験](../実験レポート_PureClarity純粋確証注入の過変調と崩壊限界.md) |
 | **`scan_gemma_personality.py`** / **`experiment_big_five_ocean.py`** | Big Five 直交基底抽出および素の性格重心・プロンプト副作用スキャン | [Big Five 直交基底マッピング](../実験レポート_Gemma4_26B_BigFive直交基底マッピングとMBTIの幾何学的接続.md) / [素の性格重心スキャン](../実験レポート_Gemma4_26B_活性化スキャンによる素の性格重心とプロンプト副作用の実証.md) |
+| **`experiment_polite_context.py`** / **`experiment_polite_user.py`** / **`experiment_wara_user.py`** / **`experiment_think_big5.py`** | 丁寧語 Few-shot・高O SP 減衰・ユーザー語尾（丁寧語/`ｗ`/`ｹﾗｹﾗ`）・`think=True` 比較 | [丁寧語コンテキストと System Prompt 減衰](../実験レポート_丁寧語コンテキストとSystemPrompt減衰_Layer26_BigFive測定.md) |
+| **`experiment_memory_formats.py`** | 記憶注入フォーマット別（生ログ履歴/引用・標準語要約・カルテ・エピソード・1行リンク）の重心比較 | [記憶注入フォーマット別 Layer 26 比較](../実験レポート_記憶注入フォーマット別_Layer26_BigFive座標比較.md) |
 | **`experiment_c_tool_test.py`** / **`experiment_big5_causal_suite.py`** / **`experiment_multilayer_sweep.py`** 等 | Big Five 因果操舵限界検証・全30層スキャン・L18〜L26 9層スイープ一式 | [Big Five ステアリングの限界検証](../実験レポート_Gemma4_26B_BigFiveステアリングの限界検証.md) |
 | **`server.py`** / **`gemma4_ollama_compat.py`** / **`steered_model_wrapper.py`** | 第26層ステアリング対応 OpenAI/Ollama 互換 FastAPI サーバー | [Overview 実戦シャドーラン検証](../実験レポート_Overviewステアリングの実戦シャドーランと常時注入の限界.md) |
 
