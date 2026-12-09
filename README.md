@@ -4,6 +4,9 @@
 プロの開発者じゃないのでコードは最小・ゼロ依存主義。動いたもの、測れた数字、思いついた仮説をそのまま置いてます。  
 *(Eng: Garage notes by a non-programmer & AI—minimal zero-dependency tools, local-LLM experiments, and working hypotheses.)*
 
+![Two-Peak Topology & Mid-Band Soft Ablation](./02_Engineering/Experiments/03_J_Lens_and_ICA/ica_lens/two_peak_painbreaker_antique.svg)
+*(Fig: Gemma 4 26B 全30層スキャンにおける二峰トポロジーと、L10–L20 中間バンド Soft Ablation の概念図)*
+
 ### 🧭 セグメント案内 (Contents)
 1. **[01. Tools & Skills](#-01-tools--skills実用ツールスキル)** — 単体 Agent・ローカル LLM の死角を補うゼロ依存 CLI ＆ 設計スキル
 2. **[02. Experiments & Engineering](#-02-experiments--engineering実験設計検証)** — Apple Silicon (MLX) 等を用いた実測実験レポート・再現コード・設計提案

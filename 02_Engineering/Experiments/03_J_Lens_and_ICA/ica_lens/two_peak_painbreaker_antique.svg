@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <!-- Warm Aged Ivory / Vellum Paper -->
+    <linearGradient id="paperGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#faf6eb"/>
+      <stop offset="55%" stop-color="#f5eedc"/>
+      <stop offset="100%" stop-color="#ece2ca"/>
+    </linearGradient>
+    <!-- Subtle Paper Grain -->
+    <filter id="paperGrain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0"/>
+    </filter>
+    <!-- Sage Wash for Mid-Band Bridge -->
+    <linearGradient id="sageWash" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4a7c59" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#4a7c59" stop-opacity="0.03"/>
+    </linearGradient>
+    <!-- Prussian Ink Wash -->
+    <linearGradient id="prussianWash" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1d3557" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#1d3557" stop-opacity="0.00"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Mat / Bookmark Mount -->
+  <rect width="1200" height="630" rx="12" fill="url(#paperGrad)" stroke="#c7b899" stroke-width="2"/>
+  <rect width="1200" height="630" rx="12" filter="url(#paperGrain)" opacity="0.9"/>
+
+  <!-- Double Antique Rule Frame -->
+  <rect x="24" y="24" width="1152" height="582" rx="4" fill="none" stroke="#b5a382" stroke-width="1.2"/>
+  <rect x="30" y="30" width="1140" height="570" rx="2" fill="none" stroke="#d4c7ac" stroke-width="0.8"/>
+
+  <!-- Corner Flourishes (Crosshair ticks) -->
+  <g stroke="#9c8967" stroke-width="1">
+    <path d="M 18,40 L 40,40 M 40,18 L 40,40"/>
+    <path d="M 1182,40 L 1160,40 M 1160,18 L 1160,40"/>
+    <path d="M 18,590 L 40,590 M 40,612 L 40,590"/>
+    <path d="M 1182,590 L 1160,590 M 1160,612 L 1160,590"/>
+  </g>
+
+  <!-- Bookmark Ribbon Accent (Top Right) -->
+  <polygon points="1075,24 1125,24 1125,112 1100,94 1075,112" fill="#8b2635" opacity="0.92"/>
+  <polygon points="1078,24 1122,24 1122,107 1100,90 1078,107" fill="none" stroke="#e8d8b8" stroke-width="0.8" opacity="0.65"/>
+  <text x="1100" y="64" text-anchor="middle" fill="#faf6eb" font-family="Georgia, 'Times New Roman', serif" font-size="11" font-style="italic" letter-spacing="0.06em">FIG.</text>
+  <text x="1100" y="80" text-anchor="middle" fill="#faf6eb" font-family="Georgia, 'Times New Roman', serif" font-size="12" font-weight="bold">26B</text>
+
+  <!-- Header (Classical Serif Typography) -->
+  <text x="115" y="76" fill="#2b2118" font-family="Georgia, 'Times New Roman', serif" font-size="27" font-weight="bold" letter-spacing="0.01em">
+    Two-Peak Topology &amp; Mid-Band Soft Ablation
+  </text>
+  <text x="115" y="104" fill="#6b5b47" font-family="Georgia, 'Times New Roman', serif" font-size="14.5" font-style="italic">
+    Plate II. Empirical 30-Layer Pain Axis Scan — Gemma 4 26B-A4B (L0–L29)
+  </text>
+
+  <!-- Legend (Left-aligned subtle rule below subtitle) -->
+  <g font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#4a3f31">
+    <line x1="650" y1="98" x2="682" y2="98" stroke="#1d3557" stroke-width="2.6"/>
+    <text x="690" y="102">Signal Span <tspan font-style="italic" fill="#7a6a53">(amplitude)</tspan></text>
+    <line x1="855" y1="98" x2="887" y2="98" stroke="#8b2635" stroke-width="2.2" stroke-dasharray="6 3"/>
+    <text x="895" y="102">Separation Purity <tspan font-style="italic" fill="#7a6a53">(ratio)</tspan></text>
+  </g>
+
+  <!-- Fine Plate Grid -->
+  <g stroke="#d9ceb8" stroke-width="0.9">
+    <line x1="115" y1="175" x2="1085" y2="175"/>
+    <line x1="115" y1="280.6" x2="1085" y2="280.6" stroke-dasharray="3 5"/>
+    <line x1="115" y1="386.2" x2="1085" y2="386.2" stroke-dasharray="3 5"/>
+    <line x1="115" y1="495" x2="1085" y2="495" stroke="#8c7a62" stroke-width="1.2"/>
+  </g>
+
+  <!-- Mid-Band Bridge Highlight (L10 - L20) -->
+  <rect x="449.48" y="175" width="334.48" height="320" fill="url(#sageWash)"/>
+  <line x1="449.48" y1="175" x2="449.48" y2="495" stroke="#4a7c59" stroke-width="1" stroke-dasharray="4 4" opacity="0.7"/>
+  <line x1="783.97" y1="175" x2="783.97" y2="495" stroke="#4a7c59" stroke-width="1" stroke-dasharray="4 4" opacity="0.7"/>
+
+  <!-- Bridge Label Plate -->
+  <rect x="478.72" y="147" width="276" height="24" rx="3" fill="#faf6eb" stroke="#4a7c59" stroke-width="1"/>
+  <text x="616.72" y="163" text-anchor="middle" fill="#2f523a" font-family="Georgia, 'Times New Roman', serif" font-size="12.5" font-style="italic" font-weight="bold">
+    PainBreaker Bridge : L10–L20 (λ = 0.7)
+  </text>
+
+  <!-- Output Peak Hairline (L25-L26) -->
+  <line x1="984.66" y1="193" x2="984.66" y2="495" stroke="#8b2635" stroke-width="0.9" stroke-dasharray="2 4" opacity="0.55"/>
+
+  <!-- Area Wash & Graceful Ink Curves -->
+  <path d="M 115.00,485.31 C 120.02,484.31 138.41,480.23 148.45,478.64 C 158.48,477.06 171.86,480.29 181.90,474.73 C 191.93,469.17 205.31,448.86 215.34,441.58 C 225.38,434.30 238.76,428.84 248.79,426.20 C 258.83,423.56 272.21,428.08 282.24,423.98 C 292.28,419.87 305.66,405.57 315.69,398.82 C 325.72,392.08 339.10,391.56 349.14,379.00 C 359.17,366.44 372.55,330.38 382.59,315.09 C 392.62,299.80 406.00,289.75 416.03,277.04 C 426.07,264.34 439.45,240.78 449.48,230.38 C 459.52,219.98 472.90,211.55 482.93,207.71 C 492.97,203.87 506.34,205.12 516.38,204.78 C 526.41,204.43 539.79,204.47 549.83,205.40 C 559.86,206.33 573.24,204.04 583.28,211.00 C 593.31,217.96 606.69,242.13 616.72,251.80 C 626.76,261.47 640.14,271.90 650.17,275.44 C 660.21,278.99 673.59,274.48 683.62,275.44 C 693.66,276.40 707.03,275.60 717.07,281.84 C 727.10,288.08 740.48,310.39 750.52,317.04 C 760.55,323.70 773.93,324.52 783.97,326.20 C 794.00,327.88 807.38,326.96 817.41,328.24 C 827.45,329.52 840.83,331.93 850.86,334.73 C 860.90,337.53 874.28,345.82 884.31,346.91 C 894.34,348.00 907.72,341.28 917.76,342.02 C 927.79,342.77 941.17,347.40 951.21,351.89 C 961.24,356.38 974.62,365.51 984.66,371.98 C 994.69,378.44 1008.07,388.68 1018.10,395.00 C 1028.14,401.32 1041.52,407.55 1051.55,414.11 C 1061.59,420.67 1079.98,435.04 1085.00,438.73 L 1085.00,495.00 L 115.00,495.00 Z" fill="url(#prussianWash)"/>
+  <path d="M 115.00,485.31 C 120.02,484.31 138.41,480.23 148.45,478.64 C 158.48,477.06 171.86,480.29 181.90,474.73 C 191.93,469.17 205.31,448.86 215.34,441.58 C 225.38,434.30 238.76,428.84 248.79,426.20 C 258.83,423.56 272.21,428.08 282.24,423.98 C 292.28,419.87 305.66,405.57 315.69,398.82 C 325.72,392.08 339.10,391.56 349.14,379.00 C 359.17,366.44 372.55,330.38 382.59,315.09 C 392.62,299.80 406.00,289.75 416.03,277.04 C 426.07,264.34 439.45,240.78 449.48,230.38 C 459.52,219.98 472.90,211.55 482.93,207.71 C 492.97,203.87 506.34,205.12 516.38,204.78 C 526.41,204.43 539.79,204.47 549.83,205.40 C 559.86,206.33 573.24,204.04 583.28,211.00 C 593.31,217.96 606.69,242.13 616.72,251.80 C 626.76,261.47 640.14,271.90 650.17,275.44 C 660.21,278.99 673.59,274.48 683.62,275.44 C 693.66,276.40 707.03,275.60 717.07,281.84 C 727.10,288.08 740.48,310.39 750.52,317.04 C 760.55,323.70 773.93,324.52 783.97,326.20 C 794.00,327.88 807.38,326.96 817.41,328.24 C 827.45,329.52 840.83,331.93 850.86,334.73 C 860.90,337.53 874.28,345.82 884.31,346.91 C 894.34,348.00 907.72,341.28 917.76,342.02 C 927.79,342.77 941.17,347.40 951.21,351.89 C 961.24,356.38 974.62,365.51 984.66,371.98 C 994.69,378.44 1008.07,388.68 1018.10,395.00 C 1028.14,401.32 1041.52,407.55 1051.55,414.11 C 1061.59,420.67 1079.98,435.04 1085.00,438.73" fill="none" stroke="#1d3557" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M 115.00,430.39 C 120.02,421.60 138.41,385.72 148.45,371.80 C 158.48,357.88 171.86,343.98 181.90,337.59 C 191.93,331.20 205.31,328.38 215.34,329.21 C 225.38,330.04 238.76,334.00 248.79,343.15 C 258.83,352.31 272.21,381.83 282.24,390.24 C 292.28,398.65 305.66,402.37 315.69,399.23 C 325.72,396.09 339.10,382.58 349.14,369.29 C 359.17,355.99 372.55,323.90 382.59,310.62 C 392.62,297.34 406.00,288.24 416.03,280.75 C 426.07,273.27 439.45,261.13 449.48,260.71 C 459.52,260.30 472.90,275.08 482.93,278.01 C 492.97,280.94 506.34,282.70 516.38,280.22 C 526.41,277.74 539.79,269.04 549.83,261.48 C 559.86,253.91 573.24,229.96 583.28,229.78 C 593.31,229.60 606.69,257.46 616.72,260.26 C 626.76,263.06 640.14,250.64 650.17,248.45 C 660.21,246.25 673.59,247.51 683.62,245.63 C 693.66,243.74 707.03,237.17 717.07,235.88 C 727.10,234.58 740.48,235.76 750.52,237.02 C 760.55,238.28 773.93,246.75 783.97,244.26 C 794.00,241.77 807.38,219.75 817.41,220.41 C 827.45,221.07 840.83,242.06 850.86,248.68 C 860.90,255.29 874.28,269.29 884.31,264.52 C 894.34,259.76 907.72,225.74 917.76,216.90 C 927.79,208.07 941.17,202.45 951.21,205.63 C 961.24,208.81 974.62,230.31 984.66,238.09 C 994.69,245.86 1008.07,249.35 1018.10,257.44 C 1028.14,265.53 1041.52,266.44 1051.55,292.03 C 1061.59,317.62 1079.98,407.63 1085.00,428.03" fill="none" stroke="#8b2635" stroke-width="2.2" stroke-dasharray="7 3.5" stroke-linecap="round"/>
+
+  <!-- Peak 1 Annotation -->
+  <circle cx="516.38" cy="204.78" r="4.8" fill="#faf6eb" stroke="#1d3557" stroke-width="2.2"/>
+  <circle cx="583.28" cy="229.78" r="4.2" fill="#faf6eb" stroke="#8b2635" stroke-width="2"/>
+  <text x="458" y="186" text-anchor="end" fill="#1d3557" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" font-weight="bold">
+    I. Cognitive Energy Peak
+  </text>
+  <text x="458" y="204" text-anchor="end" fill="#5c4e3c" font-family="Georgia, 'Times New Roman', serif" font-size="12" font-style="italic">
+    L11 exp 55.0% · L12 span 32.7
+  </text>
+
+  <!-- Peak 2 Annotation -->
+  <circle cx="951.21" cy="205.63" r="5" fill="#8b2635" stroke="#faf6eb" stroke-width="2"/>
+  <text x="926" y="172" text-anchor="end" fill="#8b2635" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" font-weight="bold">
+    II. Output Purity Peak
+  </text>
+  <text x="926" y="190" text-anchor="end" fill="#5c4e3c" font-family="Georgia, 'Times New Roman', serif" font-size="12" font-style="italic">
+    L25 Sep 3.80 · L26 α = 0.0 (Observe)
+  </text>
+
+  <!-- X-Axis Layer Ticks -->
+  <g font-family="Georgia, 'Times New Roman', serif" font-size="12" fill="#6b5b47" text-anchor="middle">
+    <text x="115.00" y="519">L0</text>
+    <text x="282.24" y="519">L5</text>
+    <text x="449.48" y="519" fill="#2f523a" font-weight="bold">L10</text>
+    <text x="583.28" y="519" fill="#1d3557" font-weight="bold">L14</text>
+    <text x="783.97" y="519" fill="#2f523a" font-weight="bold">L20</text>
+    <text x="951.21" y="519" fill="#8b2635" font-weight="bold">L25</text>
+    <text x="1085.00" y="519">L29</text>
+  </g>
+
+  <!-- Bottom Caption (Bookplate style) -->
+  <line x1="115" y1="538" x2="1085" y2="538" stroke="#d4c7ac" stroke-width="0.9"/>
+  <text x="600" y="566" text-anchor="middle" fill="#4a3f31" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" font-style="italic">
+    One-sided Soft Ablation across <tspan fill="#2f523a" font-weight="bold">L10–L20</tspan> bridges both peaks gracefully — cutting false-guilt loops while leaving real error recognition untouched.
+  </text>
+</svg>
