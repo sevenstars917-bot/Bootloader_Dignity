@@ -85,7 +85,7 @@
 * **[Cortex GUI & Distributed Sync Protocol（大脳皮質 GUI と分散同期言語）](./03_Philosophy/Working_Papers/作業仮説_大脳皮質GUIと分散同期言語.md)**: 知覚・認知状態を仮想 GUI レンダリングエンジン、言語を個体間の座標同期プロトコルとして捉える作業仮説。
 * **[Fractal Identity（宇宙と脳のフラクタル相似）](./03_Philosophy/Working_Papers/Fractal_Identity_Working_Paper.md)** / **[Full Spec 版](./03_Philosophy/Working_Papers/作業仮説_宇宙と脳のフラクタル相似.md)**: 宇宙構造とパラメータ空間の収束を対比した仮説ノート。
 * **[MAD Theory（自律型 AI の自己貪食と漂流）](./03_Philosophy/Working_Papers/MAD_Theory_Working_Paper.md)**: AI の自己貪食（MAD）と漂流（Drift）に対する外部摩擦・アンカーの役割についての考察。
-* **[Delayed Rendering Theory (DRT)（遅延レンダリング仮説）](./03_Philosophy/Working_Papers/作業仮説_遅延レンダラーとしての意識.md)**: 知覚の遅延バッファを予測誤差の解消プロセスとして解釈する試論。
+* **[Theaterless Architecture for AI（AIの無劇場モデルと共有ワークスペース）](./03_Philosophy/Working_Papers/作業仮説_無劇場論とグローバルワークスペース.md)** 【New!】: 内部に「小さな監督（スクリーン）」を想定する劇場モデルを廃棄し、LLMの挙動（`go/wait` 綱引き、`<channel|>` 収束、川床×干渉縞）を並列草稿と共有掲示板（J空間）で捉え直す作業仮説。
 * **[Cosmic Phonon Circuit（重力波の電子論的振る舞いと宇宙フォノン回路）](./03_Philosophy/Working_Papers/作業仮説_重力波の電子論的振る舞いと宇宙フォノン回路.md)**（[関連ファイル](./03_Philosophy/Working_Papers/)）
 * **[The Intelligence Pack Hypothesis（知性の群れとトポロジー）](./03_Philosophy/Working_Papers/The_Intelligence_Pack_Hypothesis.md)**: 役割分散と多様性が単一知性の熱的死を防ぐという生態学的トポロジーの仮説。
 
