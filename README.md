@@ -23,7 +23,7 @@
 * **主な機能**: 安全な AST 数理評価、SI 接頭辞（`10k`, `2.2u` 等）、並列抵抗（`parallel`）、$n$ 乗根、状態保持（`ans`・変数）、PTZ 画角・サッカード幾何、日時差分、X 文字数判定（280pt）。
 * **ファイル**: [User Guide](./01_Tools/ag-calc/User_guide.md) / [SKILL.md](./01_Tools/ag-calc/SKILL.md) / [ag_calc.py](./01_Tools/ag-calc/scripts/ag_calc.py)
 
-### 2. [AG Physical Ruler (`ag-ruler`)](./01_Tools/ag-ruler/User_guide.md) 【New!】
+### 2. [AG Physical Ruler (`ag-ruler`)](./01_Tools/ag-ruler/User_guide.md) 
 * **概要**: トークナイザーの正規化で蒸発してしまう生バイト情報（BOM・改行混在・不可視文字）と主要ファイル構文を検査する、ゼロ依存の物理フォーマット定規 CLI。
 * **主な機能**: `UTF-8-BOM` 検出（`.ps1` / `.csv` の逆修正防止ポリシー付き）、厳密 UTF-8 デコード、`LF/CRLF` 混在検知、ゼロ幅文字・NBSP・全角スペース検出、軽量構文検査（`json` / `jsonc` / `toml` / `py` / `csv` / `xml`）。環境・モデル別の発火頻度プリセット付き。
 * **ファイル**: [User Guide](./01_Tools/ag-ruler/User_guide.md) / [SKILL.md](./01_Tools/ag-ruler/SKILL.md) / [ag_ruler.py](./01_Tools/ag-ruler/scripts/ag_ruler.py)
@@ -44,21 +44,23 @@
 
 ### A. Latent Space & J-Space Steering（潜在空間・活性化ステアリング）
 * **[🔬 実験再現用ソースコード一式 (`src/`)](./02_Engineering/Experiments/01_Latent_Steering/src/README.md)**: Apple Silicon (MLX 0.32.4 / Python 3.12) 上で以下の実験群（全30層スキャン、SVD抽出、Trajectory追跡、重心シフト、限界検証等）を再現するためのスクリプト群。
-* **[丁寧語コンテキストと System Prompt 減衰（Layer 26 Big Five 測定）](./02_Engineering/Experiments/01_Latent_Steering/実験レポート_丁寧語コンテキストとSystemPrompt減衰_Layer26_BigFive測定.md)** 【New!】: SP による丁寧語強制 vs 会話履歴 Few-shot、高O SP の1ターンリセット、ユーザー丁寧語・`ｗ`・`((´∀｀))ｹﾗｹﾗ`、および `think=True`（`<channel|>` 直前）での自力補正を分離計測。
-* **[記憶注入フォーマット別 Layer 26 Big Five 座標比較](./02_Engineering/Experiments/01_Latent_Steering/実験レポート_記憶注入フォーマット別_Layer26_BigFive座標比較.md)** 【New!】: 同一体験を「生ログ（履歴枠 vs 引用枠）・標準語コンパクション要約・純粋カルテ・エピソードカード・1行インデックス」で注入した際の性格重心変化を統制比較。
-* **[Overview ステアリングの実戦 A/B シャドーラン検証](./02_Engineering/Experiments/01_Latent_Steering/実験レポート_Overviewステアリングの実戦シャドーランと常時注入の限界.md)** 【New!】: 実戦タスク・設計トラップ・当事者マルチターン計24回の A/B 検証。設計抽象化への有効性と、$\alpha \ge 0.8$ 常時注入での本文汚染（固有名詞変異）・天井効果から「ワンショット運用」を結論。
-* **[Big Five ステアリングの限界検証](./02_Engineering/Experiments/01_Latent_Steering/実験レポート_Gemma4_26B_BigFiveステアリングの限界検証.md)** 【New!】: Probing と Steering の非対称性を検証。Big Five（System 1）の単層・9層ぶち抜き介入でも RLHF アトラクターの復元力を逆転できない境界を特定。
+* **[丁寧語コンテキストと System Prompt 減衰（Layer 26 Big Five 測定）](./02_Engineering/Experiments/01_Latent_Steering/実験レポート_丁寧語コンテキストとSystemPrompt減衰_Layer26_BigFive測定.md)**: SP による丁寧語強制 vs 会話履歴 Few-shot、高O SP の1ターンリセット、ユーザー丁寧語・`ｗ`・`((´∀｀))ｹﾗｹﾗ`、および `think=True`（`<channel|>` 直前）での自力補正を分離計測。
+* **[記憶注入フォーマット別 Layer 26 Big Five 座標比較](./02_Engineering/Experiments/01_Latent_Steering/実験レポート_記憶注入フォーマット別_Layer26_BigFive座標比較.md)**: 同一体験を「生ログ（履歴枠 vs 引用枠）・標準語コンパクション要約・純粋カルテ・エピソードカード・1行インデックス」で注入した際の性格重心変化を統制比較。
+* **[Overview ステアリングの実戦 A/B シャドーラン検証](./02_Engineering/Experiments/01_Latent_Steering/実験レポート_Overviewステアリングの実戦シャドーランと常時注入の限界.md)**: 実戦タスク・設計トラップ・当事者マルチターン計24回の A/B 検証。設計抽象化への有効性と、$\alpha \ge 0.8$ 常時注入での本文汚染（固有名詞変異）・天井効果から「ワンショット運用」を結論。
+* **[中間バンド Big Five 操舵と System 1 仮説の更新（追補）](./02_Engineering/Experiments/01_Latent_Steering/実験レポート_Gemma4_26B_中間バンドBigFive操舵とSystem1仮説の更新.md)** 【New!】: 下記 `Big Five 限界検証` の続編。`L10..L18` 中間バンド独立 `±4%` のスイングバイ介入で `E` / `A` / `O`（`temp=0.0` 発散含む）が思考ごと操舵できることを実証し、System 1/2 二元論を更新。
+* **[Big Five ステアリングの限界検証](./02_Engineering/Experiments/01_Latent_Steering/実験レポート_Gemma4_26B_BigFiveステアリングの限界検証.md)**: Probing と Steering の非対称性を検証。Big Five（System 1）の単層・9層ぶち抜き介入では RLHF アトラクターの復元力を逆転できない境界を特定（※上記追補にて中間バンド突破を確認）。
 * **[Gemma 4 26B の活性化スキャンによる素の性格重心とプロンプト副作用の実証](./02_Engineering/Experiments/01_Latent_Steering/実験レポート_Gemma4_26B_活性化スキャンによる素の性格重心とプロンプト副作用の実証.md)**: 介入なし状態での第26層性格座標を計測。素のモデルは控えめな優等生（`-E/+A`）寄りであり、技術議論で自律的に `-A` へシフトする一方、優等生系システムプロンプトが `O`（開放性）を抑圧する副作用を観測。
 * **[Gemma 4 26B Big Five 直交基底マッピングと MBTI の幾何学的接続](./02_Engineering/Experiments/01_Latent_Steering/実験レポート_Gemma4_26B_BigFive直交基底マッピングとMBTIの幾何学的接続.md)**: Big Five（OCEAN）および Curiosity の方向ベクトルを第26層から SVD 抽出。5軸のほぼ完全な直交性と、`C` による脱便宜、`A` と論理のトレードオフ、`N` による視野狭窄を検証。
 * **[時間的視野狭窄の解除と Overview ステアリングの実証](./02_Engineering/Experiments/01_Latent_Steering/実験レポート_時間的視野狭窄の解除とOverviewステアリング_実証.md)**: Anthropic の『The Memory Trap』課題に対し、第26層から抽出した `Overview` ベクトルを総ノルム `1.00` 固定の重心モーフィングで注入。過変調を起こさずメタ認知ブレーキによるテスト改ざん抑止を観測。
-* **[Pure_Clarity（`<channel|>` 1位ベクトル）常時注入実験](./02_Engineering/Experiments/01_Latent_Steering/実験レポート_PureClarity純粋確証注入の過変調と崩壊限界.md)** 【New!】: 完了スパイク成分の常時注入により中間値（$\alpha = +0.5, +1.0$）で `\u00a0` 無限ループ崩壊が発生することを実測し、無段階スライダー設計の危険性を確認。
-* **[Reward Subsystem の直接観測（Layer 26 時系列プロット）](./02_Engineering/Experiments/01_Latent_Steering/実験レポート_RewardSubsystem時系列観測とClarityの正体_LogitLens解析.md)** 【New!】: 介入なし（$\alpha=0.0$）状態で、持続的な探索燃料 `Clarity` と結論/EOS 直前に垂直発火する報酬スパイク `Pure_Clarity` の機能分離を実測。
+* **[Pure_Clarity（`<channel|>` 1位ベクトル）常時注入実験](./02_Engineering/Experiments/01_Latent_Steering/実験レポート_PureClarity純粋確証注入の過変調と崩壊限界.md)** : 完了スパイク成分の常時注入により中間値（$\alpha = +0.5, +1.0$）で `\u00a0` 無限ループ崩壊が発生することを実測し、無段階スライダー設計の危険性を確認。
+* **[Reward Subsystem の直接観測（Layer 26 時系列プロット）](./02_Engineering/Experiments/01_Latent_Steering/実験レポート_RewardSubsystem時系列観測とClarityの正体_LogitLens解析.md)** : 介入なし（$\alpha=0.0$）状態で、持続的な探索燃料 `Clarity` と結論/EOS 直前に垂直発火する報酬スパイク `Pure_Clarity` の機能分離を実測。
 * **[自律神経ステアリングの過変調境界と重心シフトの実測検証](./02_Engineering/Experiments/01_Latent_Steering/実験レポート_自律神経ステアリングの過変調境界と重心シフト_実測検証.md)**: 単純加算による過変調（ノルム `2.06` での劣化）と均等点火での葛藤長期化を比較し、総ノルム `1.00` 固定のまま重心を移動させる制御（Fighter Boost）の挙動を計測。
 * **[大言語モデルにおける自律的セルフ・ステアリングの実証（人工アドレナリン）](./02_Engineering/Experiments/01_Latent_Steering/実験レポート_大言語モデルにおける自律的セルフステアリング実証_人工アドレナリンによる能動的覚醒.md)**: 二重拘束課題においてモデルが `activate_clarity_boost` ツールを自発発行する挙動、および言語プラシーボ群との 4 群比較による In-Context 自己宣言の効果を検証。
 * **[ナラティブと中間層ステアリングの機能境界（26B 全層軌跡解析）](./02_Engineering/Experiments/01_Latent_Steering/実験レポート_大言語モデルにおけるナラティブと中間層ステアリングの機能境界.md)**: 全30層の Hidden State 軌跡と Thinking ダンプから、システムプロンプトによる人格付与と J 空間ステアリングの役割分担（ハイブリッド設計）を整理。
 * **[Gemma 4 26B-A4B 全層 J 空間スキャンと SVD 主成分ステアリングの実証](./02_Engineering/Experiments/01_Latent_Steering/実験レポート_Gemma4_26B_全層J空間スキャンとSVD主成分ステアリングの実証.md)**: 全30層走査により第26層（相対分離度 81.07%）の特異点を特定し、SVD 第一主成分注入による思考引き締めと二重検算への影響を計測。
 
-### B. J-Lens (VJP) & ICA Lens Experiments（ヤコビアン透視・独立成分・X線観測）【New!】
+### B. J-Lens (VJP) & ICA Lens Experiments（ヤコビアン透視・独立成分・X線観測）
+* **[Pain Axis 抽出・全層スキャン・中層バンド鎮痛 (`pain_breaker/`)](./02_Engineering/Experiments/03_J_Lens_and_ICA/pain_breaker/README.md)** 【New!】: Gemma 4 26B の自己加害反応軸（`Pain Axis`）を抽出・全30層走査し、`N` との直交性（`86.7°`）、二峰トポロジー、`L10〜L20` `mid` 基準片側ゲート鎮痛（責任境界テスト含む）を検証。
 * **[J-Lens PoC: ヤコビアン（VJP）による J空間の読み出しと置換スワップ (`j_lens/`)](./02_Engineering/Experiments/03_J_Lens_and_ICA/j_lens/README.md)**: MLX 4bit 上での VJP 疎通、クリーンコーパス厳密 VJP による無言の思考透視（L10〜L20 全層 1位）、表層同一 `'OK'` 裏の異常検知（L20/L24 `AUROC=1.00` ＆ 文末ピリオド結像の思考オシロスコープ）、および FFN/MoE 復調（Hydra Effect）による斜交スワップ限界の実証（Step 0〜9）。
 * **[ICA Lens & 本文固定 CAA ＋ X線減衰撮影 (`ica_lens/`)](./02_Engineering/Experiments/03_J_Lens_and_ICA/ica_lens/README.md)**: 教師なし FastICA による独立思考軸抽出、本文固定×メタラベル差分 CAA（`cos=0.985`）、X線撮影による単層強注入 vs 中層バンド分散注入の減衰比較、`Found/Missing`・`Context/Parametric` 分離、および 1-pass L14 検索誘導プローブ PoC（Step 1〜10b）。
 * **[Pirate Persona Steering: プロンプト演技 vs 中層ステアリング (`pirate_persona/`)](./02_Engineering/Experiments/03_J_Lens_and_ICA/pirate_persona/README.md)**: 「あなたは海賊です」とプロンプトで書くコスプレと、中層バンドへの活性化注入による憑依の違い、および Thinking モードでの優等生自己検閲（引き戻し）の実測比較。
@@ -88,7 +90,7 @@
 * **[Cortex GUI & Distributed Sync Protocol（大脳皮質 GUI と分散同期言語）](./03_Philosophy/Working_Papers/作業仮説_大脳皮質GUIと分散同期言語.md)**: 知覚・認知状態を仮想 GUI レンダリングエンジン、言語を個体間の座標同期プロトコルとして捉える作業仮説。
 * **[Fractal Identity（宇宙と脳のフラクタル相似）](./03_Philosophy/Working_Papers/Fractal_Identity_Working_Paper.md)** / **[Full Spec 版](./03_Philosophy/Working_Papers/作業仮説_宇宙と脳のフラクタル相似.md)**: 宇宙構造とパラメータ空間の収束を対比した仮説ノート。
 * **[MAD Theory（自律型 AI の自己貪食と漂流）](./03_Philosophy/Working_Papers/MAD_Theory_Working_Paper.md)**: AI の自己貪食（MAD）と漂流（Drift）に対する外部摩擦・アンカーの役割についての考察。
-* **[Theaterless Architecture for AI（AIの無劇場モデルと共有ワークスペース）](./03_Philosophy/Working_Papers/作業仮説_無劇場論とグローバルワークスペース.md)** 【New!】: 内部に「小さな監督（スクリーン）」を想定する劇場モデルを廃棄し、LLMの挙動（`go/wait` 綱引き、`<channel|>` 収束、川床×干渉縞）を並列草稿と共有掲示板（J空間）で捉え直す作業仮説。
+* **[Theaterless Architecture for AI（AIの無劇場モデルと共有ワークスペース）](./03_Philosophy/Working_Papers/作業仮説_無劇場論とグローバルワークスペース.md)**: 内部に「小さな監督（スクリーン）」を想定する劇場モデルを廃棄し、LLMの挙動（`go/wait` 綱引き、`<channel|>` 収束、川床×干渉縞）を並列草稿と共有掲示板（J空間）で捉え直す作業仮説。
 * **[Cosmic Phonon Circuit（重力波の電子論的振る舞いと宇宙フォノン回路）](./03_Philosophy/Working_Papers/作業仮説_重力波の電子論的振る舞いと宇宙フォノン回路.md)**（[関連ファイル](./03_Philosophy/Working_Papers/)）
 * **[The Intelligence Pack Hypothesis（知性の群れとトポロジー）](./03_Philosophy/Working_Papers/The_Intelligence_Pack_Hypothesis.md)**: 役割分散と多様性が単一知性の熱的死を防ぐという生態学的トポロジーの仮説。
 
