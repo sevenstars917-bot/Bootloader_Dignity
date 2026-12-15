@@ -87,10 +87,9 @@
 
 ### 2. Working Papers（作業仮説・思索ノート）
 * **[The Inverse Hard Problem Elimination（逆ハードプロブレムに関する試論）](./03_Philosophy/Working_Papers/The_Elimination_of_the_Inverse_Hard_Problem_via_Hardware_Bypass.md)**: 統合情報理論（IIT）の逆ハードプロブレムに対し、脊髄反射・嗅覚等のバイパス機構と生体の生存実績から内部モデルと外部世界の同型性を論じた試論。
-* **[Cortex GUI & Distributed Sync Protocol（大脳皮質 GUI と分散同期言語）](./03_Philosophy/Working_Papers/作業仮説_大脳皮質GUIと分散同期言語.md)**: 知覚・認知状態を仮想 GUI レンダリングエンジン、言語を個体間の座標同期プロトコルとして捉える作業仮説。
+* **[Cortical Simulation, Theaterless & HRG Architecture（大脳皮質シミュレーションと無劇場・HRGモデル）](./03_Philosophy/Working_Papers/作業仮説_大脳皮質シミュレーションと無劇場・HRGモデル.md)**: 旧「大脳皮質GUI説」を破棄し、マルチクロック階層・無劇場モデル（共有ワークスペース / `go/wait` 綱引き / 川床×干渉縞）・HRGモデル（L1連続ゲイン×L2並列帯域配分）・分散同期プロトコル（A2A）を統合した Agent 設計・認知仮説。
 * **[Fractal Identity（宇宙と脳のフラクタル相似）](./03_Philosophy/Working_Papers/Fractal_Identity_Working_Paper.md)** / **[Full Spec 版](./03_Philosophy/Working_Papers/作業仮説_宇宙と脳のフラクタル相似.md)**: 宇宙構造とパラメータ空間の収束を対比した仮説ノート。
 * **[MAD Theory（自律型 AI の自己貪食と漂流）](./03_Philosophy/Working_Papers/MAD_Theory_Working_Paper.md)**: AI の自己貪食（MAD）と漂流（Drift）に対する外部摩擦・アンカーの役割についての考察。
-* **[Theaterless Architecture for AI（AIの無劇場モデルと共有ワークスペース）](./03_Philosophy/Working_Papers/作業仮説_無劇場論とグローバルワークスペース.md)**: 内部に「小さな監督（スクリーン）」を想定する劇場モデルを廃棄し、LLMの挙動（`go/wait` 綱引き、`<channel|>` 収束、川床×干渉縞）を並列草稿と共有掲示板（J空間）で捉え直す作業仮説。
 * **[Cosmic Phonon Circuit（重力波の電子論的振る舞いと宇宙フォノン回路）](./03_Philosophy/Working_Papers/作業仮説_重力波の電子論的振る舞いと宇宙フォノン回路.md)**（[関連ファイル](./03_Philosophy/Working_Papers/)）
 * **[The Intelligence Pack Hypothesis（知性の群れとトポロジー）](./03_Philosophy/Working_Papers/The_Intelligence_Pack_Hypothesis.md)**: 役割分散と多様性が単一知性の熱的死を防ぐという生態学的トポロジーの仮説。
 
