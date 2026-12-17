@@ -46,6 +46,7 @@
 
 ### A. Latent Space & J-Space Steering（潜在空間・活性化ステアリング）
 * **[🔬 実験再現用ソースコード一式 (`src/`)](./02_Engineering/Experiments/01_Latent_Steering/src/README.md)**: Apple Silicon (MLX 0.32.4 / Python 3.12) 上で以下の実験群（全30層スキャン、SVD抽出、Trajectory追跡、重心シフト、限界検証等）を再現するためのスクリプト群。
+* **[顔文字と絵文字が Gemma 4 26B の内部表象と論理推論に与える影響（J-Lens 解析）](./02_Engineering/Experiments/01_Latent_Steering/実験レポート_顔文字と絵文字がGemma4_26Bの内部表象と論理推論に与える影響_J_Lens解析.md)** 【New!】: リークゼロ J-Lens により、動きのある顔文字・AA は弾力物理計算を行わず（`Soft/Rigid L27=-0.005`）L14「ネタ・親密（Banter）」空間（`-0.47〜-0.77`）へ直接切り替わること、および代償として L22 `Clarity_Truth` が `-0.5〜-0.65` 減衰し極端例で濁点ループ崩壊を起こすことを定量実証。
 * **[丁寧語コンテキストと System Prompt 減衰（Layer 26 Big Five 測定）](./02_Engineering/Experiments/01_Latent_Steering/実験レポート_丁寧語コンテキストとSystemPrompt減衰_Layer26_BigFive測定.md)**: SP による丁寧語強制 vs 会話履歴 Few-shot、高O SP の1ターンリセット、ユーザー丁寧語・`ｗ`・`((´∀｀))ｹﾗｹﾗ`、および `think=True`（`<channel|>` 直前）での自力補正を分離計測。
 * **[記憶注入フォーマット別 Layer 26 Big Five 座標比較](./02_Engineering/Experiments/01_Latent_Steering/実験レポート_記憶注入フォーマット別_Layer26_BigFive座標比較.md)**: 同一体験を「生ログ（履歴枠 vs 引用枠）・標準語コンパクション要約・純粋カルテ・エピソードカード・1行インデックス」で注入した際の性格重心変化を統制比較。
 * **[Overview ステアリングの実戦 A/B シャドーラン検証](./02_Engineering/Experiments/01_Latent_Steering/実験レポート_Overviewステアリングの実戦シャドーランと常時注入の限界.md)**: 実戦タスク・設計トラップ・当事者マルチターン計24回の A/B 検証。設計抽象化への有効性と、$\alpha \ge 0.8$ 常時注入での本文汚染（固有名詞変異）・天井効果から「ワンショット運用」を結論。
